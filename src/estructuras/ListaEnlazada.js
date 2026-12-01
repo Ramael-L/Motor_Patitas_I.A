@@ -126,6 +126,54 @@ class ListaEnlazada {
         return null;
     }
 
+    // MiniReto 11: recursión con caso base nodo === null.
+    tamanioRecursivo() {
+        function contar(nodo) {
+            if (nodo === null) {
+                return 0;
+            }
+            return 1 + contar(nodo.siguiente);
+        }
+
+        return contar(this.cabeza);
+    }
+
+    costoTotalRecursivo() {
+        function sumar(nodo) {
+            if (nodo === null) {
+                return 0;
+            }
+            return nodo.dato.costo + sumar(nodo.siguiente);
+        }
+
+        return sumar(this.cabeza);
+    }
+
+    buscarRecursivo(condicion) {
+        function buscarEn(nodo) {
+            if (nodo === null) {
+                return null;
+            }
+            if (condicion(nodo.dato)) {
+                return nodo.dato;
+            }
+            return buscarEn(nodo.siguiente);
+        }
+
+        return buscarEn(this.cabeza);
+    }
+
+    imprimirAlReves() {
+        function imprimir(nodo) {
+            if (nodo === null) {
+                return;
+            }
+            imprimir(nodo.siguiente);
+            console.log(nodo.dato);
+        }
+
+        imprimir(this.cabeza);
+    }
 }
 
 module.exports = ListaEnlazada;
