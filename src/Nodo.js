@@ -1,8 +1,2 @@
-class Nodo {
-    constructor(dato) {
-        this.dato = dato;
-        this.siguiente = null;
-    }
-}
-
-module.exports = Nodo;
+// Ruta compatible: mantiene el nombre que usabas en tu proyecto.
+module.exports = require("./estructuras/Nodo.js");
