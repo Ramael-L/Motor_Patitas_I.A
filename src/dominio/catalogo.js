@@ -94,4 +94,75 @@ function agregarOftalmologia(categoria) {
     return false;
 }
 
-module.exports = { catalogo, contarServicios, listarCatalogo, profundidad, agregarOftalmologia };
+// MiniReto 10.
+function buscarServicio(categoria, nombre) {
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return servicio; // Cortamos la búsqueda tan pronto se encuentra.
+        }
+    }
+    for (const subcategoria of categoria.subcategorias) {
+        const encontrado = buscarServicio(subcategoria, nombre);
+        if (encontrado !== null) {
+            return encontrado;
+        }
+    }
+    return null;
+}
+
+function rutaDeServicio(categoria, nombre) {
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return [categoria.nombre, servicio.nombre];
+        }
+    }
+    for (const subcategoria of categoria.subcategorias) {
+        const ruta = rutaDeServicio(subcategoria, nombre);
+        if (ruta !== null) {
+            return [categoria.nombre, ...ruta];
+        }
+    }
+    return null;
+}
+
+function sumarPrecios(categoria) {
+    let suma = 0;
+    for (const servicio of categoria.servicios) {
+        suma += servicio.precio;
+    }
+    for (const subcategoria of categoria.subcategorias) {
+        suma += sumarPrecios(subcategoria);
+    }
+    return suma;
+}
+
+function precioPaquete(categoria) {
+    return sumarPrecios(categoria) * 0.9; // Descuento UNA vez.
+}
+
+function serviciosEnRango(categoria, minimo, maximo) {
+    const resultados = [];
+
+    for (const servicio of categoria.servicios) {
+        if (servicio.precio >= minimo && servicio.precio <= maximo) {
+            resultados.push(servicio);
+        }
+    }
+    for (const subcategoria of categoria.subcategorias) {
+        resultados.push(...serviciosEnRango(subcategoria, minimo, maximo));
+    }
+    return resultados;
+}
+
+module.exports = {
+    catalogo,
+    contarServicios,
+    listarCatalogo,
+    profundidad,
+    agregarOftalmologia,
+    buscarServicio,
+    rutaDeServicio,
+    sumarPrecios,
+    precioPaquete,
+    serviciosEnRango
+};
